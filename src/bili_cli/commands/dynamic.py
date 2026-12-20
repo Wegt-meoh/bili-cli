@@ -30,7 +30,7 @@ def vote_payload(title: str, options: list[str], multi: int, days: int, publishe
     }}
 TYPE_SHORT = {
     "DYNAMIC_TYPE_WORD": "text",
-    "DYNAMIC_TYPE_DRAW": "image",
+    "DYNAMIC_TYPE_DRAW": "draw",
     "DYNAMIC_TYPE_AV": "video",
     "DYNAMIC_TYPE_FORWARD": "forward",
     "DYNAMIC_TYPE_ARTICLE": "article",
@@ -164,7 +164,7 @@ def post(
         res = await dynamic.send_dynamic(build, cred)
         guard.record("dynamic", params, {"id": res.get("dyn_id_str") or res.get("dyn_id")})
         dyn_id = str(res.get("dyn_id_str") or res.get("dyn_id"))
-        return {"id": dyn_id, "url": f"https://t.bilibili.com/{dyn_id}", "type": "image" if pics else "text", **params}
+        return {"id": dyn_id, "url": f"https://t.bilibili.com/{dyn_id}", "type": "draw" if pics else "text", **params}
 
     run(body)
 
@@ -205,6 +205,22 @@ def show(dynamic_id: str = typer.Argument(..., help="动态 ID（t.bilibili.com/
 
     run(body)
 
+@app.command("pin")
+def pin(dynamic_id: str = typer.Argument(..., help="要置顶的动态 ID。")) -> None:
+    """置顶自己的一条动态。"""
+
+    async def body():
+        cred = config.require_credential()
+        if not dynamic_id.isdigit():
+            raise BiliError("invalid_argument", f"动态 ID 必须是数字：{dynamic_id!r}")
+        if output.settings.dry_run:
+            return {"dry_run": True, "action": "dynamic.pin", "params": {"id": dynamic_id}}
+        guard.check("pin")
+        await dynamic.Dynamic(int(dynamic_id), credential=cred).set_top()
+        guard.record("pin", {"dynamic_id": dynamic_id}, "ok")
+        return {"id": dynamic_id, "pinned": True}
+
+    run(body)
 
 @app.command()
 def delete(dynamic_id: str = typer.Argument(..., help="要删除的动态 ID。")) -> None:
