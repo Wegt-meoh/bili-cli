@@ -75,14 +75,14 @@ wheels = [
 
 [[package]]
 name = "apscheduler"
-version = "3.11.3"
+version = "3.11.4"
 source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }
 dependencies = [
     { name = "tzlocal" },
 ]
-sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/8c/6b/eeff360196bb20b312c9e762a820fd1b2c6d809466c755ef57863478e454/apscheduler-3.11.3.tar.gz", hash = "sha256:cd2fcc9330039a81a5893472ad49facf23a6d5604cbe1d918c835c6de7834d5a", size = 110312, upload-time = "2026-06-28T19:39:22.493Z" }
+sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/9a/3d/963e2e1cbda552fe468cf4cf4012d2578b284329b97d1cd8689afdb13636/apscheduler-3.11.4.tar.gz", hash = "sha256:057fc1520780346156f980dfb74e67ac37a447f09ae0502d0acf814b2d157ed8", size = 118733, upload-time = "2026-12-21T01:47:27.456Z" }
 wheels = [
-    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/42/c9/8638db32514dbb9157b3d82680c6faea89283523edf9ed2415ea3884f2ae/apscheduler-3.11.3-py3-none-any.whl", hash = "sha256:bbeb2ec02d23d3c06a6c07ed7f0f3939ada6680eb121fae809a69bb42c537a30", size = 66024, upload-time = "2026-06-28T19:39:20.982Z" },
+    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/d2/94/9a4213c49d7a0af57f3e707d0f2bb0b9cb1b7f8bb466700ee835e1c88e75/apscheduler-3.11.4-py3-none-any.whl", hash = "sha256:3f2382b3159137bd690363b816a44e8055f0a71b9365abe092d5883f9e1c9ab9", size = 65534, upload-time = "2026-12-21T01:47:25.96Z" },
 ]
 
 [[package]]
@@ -135,7 +135,7 @@ mcp = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bilibili-api-python", specifier = "==17.4.2" },
+    { name = "bilibili-api-python", git = "https://github.com/Wegt-meoh/bilibili-api-python.git?rev=main" },
     { name = "curl-cffi", specifier = ">=0.7" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "mcp", specifier = ">=2.3.0" },
@@ -149,8 +149,8 @@ provides-extras = ["dev", "mcp"]
 
 [[package]]
 name = "bilibili-api-python"
-version = "17.4.2"
-source = { registry = "https://pypi.tuna.tsinghua.edu.cn/simple" }
+version = "17.4.1"
+source = { git = "https://github.com/Wegt-meoh/bilibili-api-python.git?rev=main#0147ab61aa5a9f821c9b441cb1ddfdc761a3d999" }
 dependencies = [
     { name = "apscheduler" },
     { name = "beautifulsoup4" },
@@ -165,10 +165,6 @@ dependencies = [
     { name = "qrcode" },
     { name = "qrcode-terminal" },
     { name = "yarl" },
-]
-sdist = { url = "https://pypi.tuna.tsinghua.edu.cn/packages/2e/09/d091a888423185038b232555868c4bd82cf351677b24ec633f287acca0d3/bilibili_api_python-17.4.2.tar.gz", hash = "sha256:3ec62eaa45702779957eaf70fba0c5ff7c858054804cb605780f76fee388ebd5", size = 1422431, upload-time = "2026-06-19T12:55:26.74Z" }
-wheels = [
-    { url = "https://pypi.tuna.tsinghua.edu.cn/packages/8e/41/c12f4c52cecd6ca6c4bee49a8949ed3df3561e5dd12b891aba96dcdc4502/bilibili_api_python-17.4.2-py3-none-any.whl", hash = "sha256:91e002b2e0bcd3eb50239e35ceb849133b574f407a92a06636e1de1031b6d09d", size = 387324, upload-time = "2026-06-19T12:55:25.586Z" },
 ]
 
 [[package]]
