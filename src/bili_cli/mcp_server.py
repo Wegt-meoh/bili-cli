@@ -511,7 +511,7 @@ def build_server():
         root: Annotated[int | None, Field(description="当回复的是楼中楼时，填它所在的根评论 ID。")] = None,
         at: Annotated[list[str] | None, Field(description="要 @ 的人：UID、完整昵称，或 owner。")] = None,
         type: Annotated[Literal["video", "dynamic", "draw", "article"],
-                        Field(description="评论区类型。")] = "video",
+                        Field(description="根据资源类型填写评论区类型，默认是视频，其他类型需要手动指定。")] = "video",
         dry_run: Annotated[bool, Field(description="只返回将要执行的请求，不真正执行。")] = False,
     ) -> dict:
         """回复一条评论。B 站不允许回复带图。"""
