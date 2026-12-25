@@ -11,7 +11,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 dependencies = [    
-    "bilibili-api-python @ git+https://github.com/Wegt-meoh/bilibili-api-python.git@main",
+    "bilibili-api-python @ git+ssh://git@github.com/Wegt-meoh/bilibili-api-python.git@main",
     "typer>=0.12",
     "qrcode[pil]>=7.4",
     "httpx>=0.27",

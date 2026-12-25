@@ -135,7 +135,7 @@ mcp = [
 
 [package.metadata]
 requires-dist = [
-    { name = "bilibili-api-python", git = "https://github.com/Wegt-meoh/bilibili-api-python.git?rev=main" },
+    { name = "bilibili-api-python", git = "ssh://git@github.com/Wegt-meoh/bilibili-api-python.git?rev=main" },
     { name = "curl-cffi", specifier = ">=0.7" },
     { name = "httpx", specifier = ">=0.27" },
     { name = "mcp", specifier = ">=2.3.0" },
@@ -150,7 +150,7 @@ provides-extras = ["dev", "mcp"]
 [[package]]
 name = "bilibili-api-python"
 version = "17.4.1"
-source = { git = "https://github.com/Wegt-meoh/bilibili-api-python.git?rev=main#0147ab61aa5a9f821c9b441cb1ddfdc761a3d999" }
+source = { git = "ssh://git@github.com/Wegt-meoh/bilibili-api-python.git?rev=main#d33d8cf6a9c049199fef42d4e32d83a7edc0c53b" }
 dependencies = [
     { name = "apscheduler" },
     { name = "beautifulsoup4" },
