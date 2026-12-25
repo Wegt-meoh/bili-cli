@@ -217,7 +217,8 @@ async def _upload_pictures(cred, images: list[Path]) -> str:
 
 async def _send(
     target: str, type_: str, text: str, root: int | None, parent: int | None, at: list[str] | None = None,
-    images: list[Path] | None = None,
+    images: list[Path] | None = None, 
+    sync_to_dynamic: bool = True
 ) -> dict[str, Any]:
     from bilibili_api.comment import API as COMMENT_API
     from bilibili_api.utils.network import Api
@@ -237,13 +238,15 @@ async def _send(
     prefix = "".join(f"@{name} " for name in mentions if f"@{name}" not in text)
     message = prefix + text
     params = {"oid": oid, "type": type_, "text": message, "root": root, "parent": parent, "mentions": mentions or None,
-              "images": [str(p) for p in images] or None}
+              "images": [str(p) for p in images] or None}    
     if output.settings.dry_run:
         return {"dry_run": True, "action": "comment.send", "params": params}
     data: dict[str, Any] = {
         "oid": oid, "type": rtype.value, "message": message, "plat": 1,
         "statistics": {"appId": 100, "platform": 5}, "gaia_source": "main_web",
     }
+    if sync_to_dynamic:
+            data["sync_to_dynamic"] = 1
     if root is not None:
         data["root"], data["parent"] = root, parent
     if mentions:
@@ -277,13 +280,14 @@ def post(
     text: Optional[str] = typer.Argument(None, help="评论正文；也可用 --file。"),
     type_: str = TYPE_OPT,
     file: Optional[Path] = FILE_OPT,
+    sync_to_dynamic: bool = typer.Option(False, "--sync-to-dynamic", help="同步到动态（仅视频评论区可用）。"),
     at: list[str] = AT_OPT,
     image: list[Path] = IMAGE_OPT,
 ) -> None:
     """发表一条评论，可用 --at 真正 @ 某人（对方会收到提醒），--image 附带图片。表情直接写 [笑哭] 这类文字，可用的见 `bili comment emotes`。"""
 
     async def body():
-        return await _send(target, type_, read_text(text, file), None, None, at, image)
+        return await _send(target, type_, read_text(text, file), None, None, at, image, sync_to_dynamic=sync_to_dynamic)
 
     run(body)
 

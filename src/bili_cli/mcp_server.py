@@ -490,6 +490,7 @@ def build_server():
         text: Annotated[str, Field(description="评论正文；表情直接写 [笑哭] 这类文字。")],
         at: Annotated[list[str] | None, Field(description="要 @ 的人：UID、完整昵称，或 owner。")] = None,
         images: Annotated[list[str] | None, Field(description="随评论发的图片路径，最多 9 张（只有根评论能带图）。")] = None,
+        sync_to_dynamic: Annotated[bool, Field(description="同步到动态。")] = True,
         type: Annotated[Literal["video", "dynamic", "draw", "article"],
                         Field(description="评论区类型。")] = "video",
         dry_run: Annotated[bool, Field(description="只返回将要执行的请求，不真正执行。")] = False,
@@ -498,6 +499,7 @@ def build_server():
         args = ["comment", "post", target, "--type", type, "--file", "-"]
         _flag(args, "--at", at or [])
         _flag(args, "--image", images or [])
+        _flag(args, "--sync-to-dynamic", sync_to_dynamic)
         _flag(args, "--dry-run", dry_run)
         return _call_with_stdin(args, text)
 
