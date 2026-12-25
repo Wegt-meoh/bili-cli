@@ -485,7 +485,7 @@ def build_server():
 
     # ============================================================ comments (write)
     @server.tool(annotations=write)
-    def post_comment(
+    def comment_post(
         target: Annotated[str, Field(description="视频填 BV 号 / av 号 / 链接；其他类型填评论区 ID（oid）。")],
         text: Annotated[str, Field(description="评论正文；表情直接写 [笑哭] 这类文字。")],
         at: Annotated[list[str] | None, Field(description="要 @ 的人：UID、完整昵称，或 owner。")] = None,
@@ -504,7 +504,7 @@ def build_server():
         return _call_with_stdin(args, text)
 
     @server.tool(annotations=write)
-    def reply_comment(
+    def comment_reply(
         target: Annotated[str, Field(description="视频填 BV 号 / av 号 / 链接；其他类型填评论区 ID（oid）。")],
         rpid: Annotated[int, Field(description="要回复的评论 ID。")],
         text: Annotated[str, Field(description="回复正文；表情直接写 [笑哭] 这类文字。")],
